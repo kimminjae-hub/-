@@ -1,0 +1,1779 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2022-2 마원 기말 족보 완전 분석</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4f8;color:#1a202c;line-height:1.7;font-size:15px;}
+.header{background:linear-gradient(135deg,#1a365d 0%,#2d6a4f 100%);color:white;padding:22px 36px;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+.header-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.header h1{font-size:1.25rem;font-weight:800;letter-spacing:-.3px;}
+.header p{font-size:.82rem;opacity:.8;margin-top:3px;}
+.pdf-btn{background:#f6ad55;color:#1a202c;border:none;padding:11px 22px;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .2s;white-space:nowrap;}
+.pdf-btn:hover{background:#ed8936;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15);}
+.container{max-width:1120px;margin:0 auto;padding:26px 18px;}
+.section{background:white;border-radius:12px;padding:30px;margin-bottom:22px;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.section-title{font-size:1.35rem;font-weight:800;color:#1a365d;border-bottom:3px solid #2d6a4f;padding-bottom:10px;margin-bottom:20px;}
+/* TOC */
+.toc{background:#f7fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px 22px;margin-bottom:22px;}
+.toc h3{font-size:.97rem;color:#1a365d;font-weight:700;margin-bottom:10px;}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px;}
+.toc a{color:#2d6a4f;text-decoration:none;font-size:.86rem;padding:3px 0;display:block;}
+.toc a:hover{text-decoration:underline;}
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.84rem;}
+thead tr{background:#1a365d;color:white;}
+thead th{padding:10px 12px;text-align:left;font-weight:600;}
+tbody tr:nth-child(even){background:#f7fafc;}
+tbody tr:hover{background:#ebf8ff;}
+tbody td{padding:8px 12px;border-bottom:1px solid #e2e8f0;vertical-align:top;}
+/* Q Cards Step 2-3 */
+.q-card{border:1px solid #e2e8f0;border-radius:10px;margin-bottom:26px;overflow:hidden;}
+.q-card-header{background:linear-gradient(90deg,#1a365d,#2c5282);color:white;padding:11px 18px;display:flex;align-items:center;gap:11px;}
+.q-num{background:rgba(255,255,255,.2);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.83rem;font-weight:700;flex-shrink:0;}
+.q-topic{font-weight:700;font-size:.93rem;}
+.q-body{padding:18px;}
+.vtag{display:inline-block;color:white;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:10px;margin-bottom:7px;text-transform:uppercase;letter-spacing:.4px;}
+.vtag.hi{background:#2d6a4f;} .vtag.med{background:#3182ce;} .vtag.alt{background:#718096;}
+.q-text{font-weight:600;color:#2d3748;margin-bottom:9px;font-size:.91rem;}
+.options{list-style:none;margin-bottom:12px;}
+.options li{padding:6px 12px;border-radius:6px;margin-bottom:4px;font-size:.855rem;border:1px solid #e2e8f0;background:#fafafa;}
+.options li.correct{background:#f0fff4;border-color:#68d391;color:#276749;font-weight:700;}
+.options li.trap-opt{background:#fff5f5;border-color:#fca5a5;}
+.abox{background:#ebf8ff;border-left:4px solid #3182ce;border-radius:0 8px 8px 0;padding:12px 15px;margin-top:9px;font-size:.845rem;line-height:1.65;}
+.alabel{font-weight:800;color:#2b6cb0;display:block;margin-bottom:4px;font-size:.78rem;text-transform:uppercase;}
+.ctag{display:inline-block;background:#bee3f8;color:#2c5282;font-size:.7rem;font-weight:700;padding:1px 8px;border-radius:10px;margin-left:7px;}
+.divider{border:none;border-top:1px dashed #e2e8f0;margin:14px 0;}
+/* Part header */
+.part-header{background:linear-gradient(90deg,#1a365d,#2d6a4f);color:white;padding:13px 20px;border-radius:8px;margin:26px 0 14px;font-size:1.02rem;font-weight:700;}
+/* Pattern cards */
+.pc{background:#fffbeb;border:1px solid #fbd38d;border-radius:8px;padding:14px 17px;margin-bottom:12px;}
+.pc h4{color:#744210;font-size:.92rem;font-weight:700;margin-bottom:5px;}
+.pc p{color:#7b341e;font-size:.85rem;line-height:1.65;}
+/* Summary */
+.sbox{background:linear-gradient(135deg,#1a365d,#2d6a4f);color:white;border-radius:12px;padding:26px;}
+.sbox h3{font-size:1.02rem;margin-bottom:10px;color:#fef08a;}
+.sbox p{font-size:.87rem;line-height:1.8;opacity:.95;}
+/* Practice Q (Step 6) */
+.pq{padding:13px 0;border-bottom:1px solid #edf2f7;}
+.pq:last-child{border-bottom:none;}
+.pq-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:7px;}
+.pq-n{background:#1a365d;color:white;min-width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;flex-shrink:0;margin-top:1px;}
+.pq-n.trap{background:#c53030;}
+.pq-q{font-size:.875rem;font-weight:600;color:#2d3748;flex:1;}
+.pq-opts{list-style:none;margin:0 0 7px 40px;}
+.pq-opts li{font-size:.83rem;padding:5px 11px;border-radius:5px;margin-bottom:4px;border:1px solid #e2e8f0;background:#fafafa;}
+.pq-opts li.pqc{background:#f0fff4;border-color:#68d391;color:#276749;font-weight:700;}
+.pq-opts li.pqt{background:#fff5f5;border-color:#fca5a5;}
+.pq-ans{font-size:.79rem;color:#2b6cb0;font-weight:700;margin-left:40px;}
+@media(max-width:640px){
+  .header{padding:16px 16px;} .header h1{font-size:1rem;}
+  .section{padding:16px;} .q-body{padding:13px;}
+  table{font-size:.76rem;} thead th,tbody td{padding:6px 8px;}
+  .pq-opts{margin-left:0;} .pq-ans{margin-left:0;}
+}
+@media print{
+  body{background:white;font-size:10.5pt;}
+  .header{background:#1a365d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .pdf-btn{display:none!important;}
+  .section{box-shadow:none;border:1px solid #ccc;break-inside:avoid;}
+  .q-card{break-inside:avoid;page-break-inside:avoid;}
+  .abox{break-inside:avoid;}
+  thead tr{background:#1a365d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .options li.correct,.pq-opts li.pqc{background:#f0fff4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .options li.trap-opt,.pq-opts li.pqt{background:#fff5f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .part-header,.pc,.sbox{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .toc{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div>
+      <h1>2022-2 마원 기말 족보 완전 분석</h1>
+      <p>Marketing Final Exam — Complete Question Reconstruction &amp; 100 Practice Problems</p>
+    </div>
+    <button class="pdf-btn" onclick="window.print()">📄 Download PDF</button>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <h3>📋 Table of Contents</h3>
+  <div class="toc-grid">
+    <a href="#step1">STEP 1 — Concept Analysis Table</a>
+    <a href="#step23">STEP 2&amp;3 — Reconstructed Questions Q1–Q24</a>
+    <a href="#step4">STEP 4 — Pattern Analysis</a>
+    <a href="#step5">STEP 5 — Probability Ranking</a>
+    <a href="#step6a">STEP 6 Part A — Practice Q1–50</a>
+    <a href="#step6b">STEP 6 Part B — Application Q51–75</a>
+    <a href="#step6c">STEP 6 Part C — Trap Questions Q76–100</a>
+    <a href="#summary">Examiner's Summary Notes</a>
+  </div>
+</div>
+
+<!-- ═══ STEP 1 ═══ -->
+<div class="section" id="step1">
+  <div class="section-title">STEP 1 — Each Answer's Concept, Chapter &amp; Learning Objective</div>
+  <table>
+    <thead><tr><th>Q#</th><th>Chapter (Kotler)</th><th>Core Concept</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Ch.1 — Marketing: Creating Value</td><td>Transaction vs. Relationship Marketing</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>2</td><td>Ch.1 / CRM</td><td>Customer Lifetime Value vs. Customer Equity</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>3</td><td>Ch.8 — Products, Services, Brands</td><td>Three Product Levels (Augmented)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>4</td><td>Ch.8 — Branding</td><td>Brand Equity / Value of Brand to Firm</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>5</td><td>Ch.8 — Branding Strategies</td><td>Individual vs. Family / Ingredient Branding</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>6</td><td>Ch.8 — Product Mix</td><td>Product Mix Decisions (width/length)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>7</td><td>Ch.8 — Product Line</td><td>Line Filling</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>8</td><td>Ch.8 — New Product Development</td><td>Sure Shot vs. Machine Gun Strategy</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>9</td><td>Ch.8 — Product Life Cycle</td><td>PLC Profit Curve</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>10</td><td>Ch.8 — Services</td><td>Perishability (Nature of Services)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>11</td><td>Ch.8 — Services</td><td>General Service Characteristics (IHIP)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>12</td><td>Ch.8 — Services</td><td>Service-Quality Gaps Model</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>13</td><td>Ch.10 — Pricing</td><td>Psychological Pricing / Price-Quality Perception</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>14</td><td>Ch.10 — Pricing</td><td>Legal Factors / Price Discrimination</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>15</td><td>Ch.10 — Pricing Strategies</td><td>Penetration vs. Skimming Pricing</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>16</td><td>Ch.12 — Marketing Channels</td><td>Channel Functions and Flows</td><td>⭐⭐ Medium</td></tr>
+      <tr><td>17</td><td>Ch.12 — Channel Structure</td><td>Channel Length (Direct vs. Indirect)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>18</td><td>Ch.12 — Channel Structure</td><td>Channel Width (Intensive/Selective/Exclusive)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>19</td><td>Ch.12 — Digital Channels</td><td>Internet's Effect on Pricing / Consumer Behavior</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>20</td><td>Ch.12 — Channel Relationships</td><td>Channel Conflict (Horizontal vs. Vertical)</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>21</td><td>Ch.14 — Promotion / IMC</td><td>Setting Promotional Goals — Step 1</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>22</td><td>Ch.14 — Promotional Mix</td><td>Personal vs. Nonpersonal Communication</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>23</td><td>Ch.14 — Promotion</td><td>B2B Promotion Methods</td><td>⭐⭐⭐ High</td></tr>
+      <tr><td>24</td><td>Ch.14 — Sales Promotion</td><td>Communication vs. Incentives</td><td>⭐⭐⭐ High</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ STEP 2 & 3 ═══ -->
+<div class="section" id="step23">
+  <div class="section-title">STEP 2 &amp; 3 — Reconstructed Questions + Complete MCQ Sets</div>
+  <p style="font-size:.86rem;color:#4a5568;margin-bottom:18px;">Each question includes High / Medium / Alternative versions with full explanations, distractor analysis, and confidence ratings. 🟢 = correct answer &nbsp;|&nbsp; 🔴 highlighted = trap option</p>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">1</div><div class="q-topic">Transaction vs. Relationship Marketing</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following statements about transaction marketing versus relationship marketing is most accurate?</p>
+      <ul class="options">
+        <li class="trap-opt">A) Transaction marketing is generally preferred because it reduces operational complexity.</li>
+        <li class="correct">B) In general, relationship marketing leads to better long-term outcomes for firms. ✓</li>
+        <li>C) Transaction marketing and relationship marketing produce identical customer lifetime values.</li>
+        <li>D) Relationship marketing is only suitable for luxury goods markets.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Relationship marketing focuses on building long-term loyalty and retention, increasing CLV. Kotler notes acquiring a new customer costs 5–10× more than retaining one, making relationship marketing more profitable in most contexts. The answer key explicitly states "In general relationship mktg is better." A is tempting because transaction marketing simplifies short-term operations; D incorrectly limits the concept to one sector.</div>
+      <hr class="divider">
+      <span class="vtag med">Medium Version</span>
+      <p class="q-text">A firm focusing on isolated, one-time sales is practicing __ marketing; a firm emphasising retention is practising __ marketing.</p>
+      <ul class="options">
+        <li>A) Relationship; transaction</li>
+        <li class="correct">B) Transaction; relationship ✓</li>
+        <li>C) Direct; indirect</li>
+        <li>D) Transactional; societal</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">2</div><div class="q-topic">Customer Lifetime Value vs. Customer Equity</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following correctly defines Customer Lifetime Value (CLV)?</p>
+      <ul class="options">
+        <li class="trap-opt">A) The total combined CLVs of all of a company's current and potential customers. ← [This is Customer Equity — the exam's confirmed trap]</li>
+        <li class="correct">B) The net present value of the expected profit stream from a customer over the life of their relationship with a firm. ✓</li>
+        <li>C) The brand value perceived by the customer at a single point in time.</li>
+        <li>D) The average revenue generated per customer per year.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>CLV = NPV of expected profit stream from a given customer. Customer Equity = the total of ALL CLVs across a firm's entire customer base. <strong>Key trap confirmed by answer key:</strong> A is the correct definition of Customer Equity, not CLV — the exact swap the exam used.</div>
+      <hr class="divider">
+      <span class="vtag alt">Alternative Version — Find the INCORRECT pairing</span>
+      <p class="q-text">Which of the following pairings is INCORRECT?</p>
+      <ul class="options">
+        <li>A) Customer Lifetime Value — Net present value of expected profits from one customer</li>
+        <li>B) Customer Equity — Total value of all customers combined</li>
+        <li class="correct">C) Customer Equity — Net present value of expected profit stream from a customer ✓ [This is CLV's definition, not Customer Equity]</li>
+        <li>D) Relationship Marketing — Focus on long-term customer retention</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">3</div><div class="q-topic">Three Product Levels — Augmented Product</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following is the best example of an augmented product layer?</p>
+      <ul class="options">
+        <li>A) The nutritional benefit provided by a vitamin supplement. [= Core customer value]</li>
+        <li>B) The brand name, packaging, and quality level of the supplement. [= Actual product]</li>
+        <li class="correct">C) A warranty offered with the purchase of a laptop. ✓</li>
+        <li>D) The physical shape of a smartphone. [= Actual product]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Three product levels: (1) Core Customer Value = fundamental benefit, (2) Actual Product = features, brand, packaging, quality, (3) Augmented Product = warranty, delivery, installation, after-sale service. A warranty is the textbook augmented product example. Confirmed directly by answer key.</div>
+      <hr class="divider">
+      <span class="vtag alt">Alternative Version — Find what is NOT augmented</span>
+      <p class="q-text">Which would NOT be classified as part of the augmented product?</p>
+      <ul class="options">
+        <li>A) Extended warranty</li>
+        <li>B) Free delivery service</li>
+        <li>C) Technical support hotline</li>
+        <li class="correct">D) Product brand name and packaging ✓ [= Actual product]</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">4</div><div class="q-topic">Value of Brand to the Firm</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following is a major benefit of a strong brand to the firm?</p>
+      <ul class="options">
+        <li>A) It guarantees immunity from competitive entry.</li>
+        <li class="correct">B) It allows the firm to leverage brand equity through brand extensions into new categories. ✓</li>
+        <li>C) It eliminates the need for any promotional expenditure.</li>
+        <li class="trap-opt">D) It ensures that lowering prices will always increase demand. ← [TRAP: high brand equity = price-inelastic demand; lower prices can signal lower quality]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: High</span></span>Brand extensions are one of the most direct benefits of high brand equity. Critical trap — D: High brand equity makes demand LESS price-elastic. Lowering prices can actually reduce demand for prestige brands by signalling lower quality. The answer key specifically flagged D as the incorrect statement.</div>
+      <hr class="divider">
+      <span class="vtag alt">Alternative Version — NOT a benefit</span>
+      <p class="q-text">Which of the following is NOT a benefit of having high brand value?</p>
+      <ul class="options">
+        <li>A) Ability to command premium prices from consumers.</li>
+        <li>B) Stronger bargaining power over distribution channels.</li>
+        <li>C) Competitive advantage against new market entrants.</li>
+        <li class="correct">D) Lowering prices will always stimulate increased demand. ✓</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">5</div><div class="q-topic">Branding Strategy — Ingredient Branding</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">"Intel Inside" printed on Dell and HP laptops is an example of which branding strategy?</p>
+      <ul class="options">
+        <li>A) Family branding</li>
+        <li>B) Individual branding</li>
+        <li class="correct">C) Ingredient branding ✓</li>
+        <li>D) Private label branding</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Ingredient branding = a component brand is highlighted on the final product. Intel Inside is the textbook example — Intel's brand is promoted even though embedded inside another company's product. Family branding = one brand name across multiple products by the same firm. Individual = each product has a unique name. Private label = retailer-owned brands.</div>
+      <hr class="divider">
+      <span class="vtag med">Medium Version</span>
+      <p class="q-text">NutraSweet promoting its brand as a component of Diet Coke is an example of:</p>
+      <ul class="options">
+        <li>A) Co-branding</li>
+        <li class="correct">B) Ingredient branding ✓</li>
+        <li>C) Multi-brand strategy</li>
+        <li>D) Brand licensing</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">6</div><div class="q-topic">Product Mix Decisions — Width / Depth / Length</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following statements about product mix decisions is INCORRECT?</p>
+      <ul class="options">
+        <li>A) Line filling involves adding more items within the existing product line range.</li>
+        <li>B) Line pruning refers to eliminating weak products to reduce the width of the product mix.</li>
+        <li>C) Line stretching means extending a product line beyond its current range.</li>
+        <li class="correct">D) New product line additions increase the depth of the product mix. ✓ [WRONG: they increase WIDTH, not depth]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: D <span class="ctag">Confidence: High</span></span>Width = number of different product lines. Depth = number of items within a line. Length = total number of products. Adding new product lines increases WIDTH. Line pruning reduces WIDTH. Adding more sizes/variants within a line increases DEPTH. Students frequently confuse these three dimensions — a perennial trap.</div>
+      <hr class="divider">
+      <span class="vtag med">Medium Version</span>
+      <p class="q-text">A company drops its lowest-selling product lines to focus on best performers. This is:</p>
+      <ul class="options">
+        <li>A) Line stretching</li>
+        <li>B) Line filling</li>
+        <li class="correct">C) Line pruning ✓</li>
+        <li>D) Brand extension</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">7</div><div class="q-topic">Line Filling</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">An airline currently offers First Class and Economy Class. To practise line filling, which action is most appropriate?</p>
+      <ul class="options">
+        <li class="trap-opt">A) Eliminating Economy Class to focus on premium customers. ← [= Line pruning]</li>
+        <li class="correct">B) Adding a Business Class between First Class and Economy Class. ✓</li>
+        <li>C) Reducing the price of First Class seats to attract more customers.</li>
+        <li>D) Launching a completely new airline brand targeting budget travellers.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Line filling = adding more items WITHIN an existing product line range to fill gaps and prevent competitive entry. The aircraft seating example was explicitly referenced in the answer key. A = line pruning. D = new brand strategy. C = pricing decision, not product line decision.</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">8</div><div class="q-topic">NPD — Sure Shot vs. Machine Gun Strategy</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">The "sure shot" strategy in new product development is most appropriate when:</p>
+      <ul class="options">
+        <li>A) The firm has virtually unlimited R&amp;D resources.</li>
+        <li>B) The market is small and competition is low.</li>
+        <li class="correct">C) The cost of product failure is too high to risk multiple simultaneous launches. ✓</li>
+        <li class="trap-opt">D) Speed-to-market is the firm's top competitive priority. ← [= Machine gun strategy]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Sure shot = extensive screening, evaluation, and testing before launch — one carefully selected product. Appropriate when failure is expensive (high development costs, regulatory risks, reputational damage). Machine gun = launch many products quickly, accepting some failures as the cost of speed and market learning. D describes machine gun conditions.</div>
+      <hr class="divider">
+      <span class="vtag med">Medium Version</span>
+      <p class="q-text">Which strategy involves launching numerous products simultaneously and letting the market determine which survive?</p>
+      <ul class="options">
+        <li>A) Sure shot strategy</li>
+        <li class="correct">B) Machine gun strategy ✓</li>
+        <li>C) Pioneer strategy</li>
+        <li>D) Fast follower strategy</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">9</div><div class="q-topic">Product Life Cycle — Profit Peak</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">At which stage of the Product Life Cycle does profit typically reach its highest point?</p>
+      <ul class="options">
+        <li>A) Introduction</li>
+        <li class="trap-opt">B) Growth ← [Most common wrong answer — students confuse fastest sales growth with highest profit]</li>
+        <li class="correct">C) Maturity ✓</li>
+        <li>D) Decline</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Introduction: heavy investment → profit negative or minimal. Growth: profits rise but competitive pressure on pricing limits maximum. Maturity: sales volume is highest AND marketing/production costs are optimised → profit PEAKS here. Decline: both sales and profits fall. Classic trap: students choose Growth because sales are growing fastest, confusing growth rate with absolute profit level.</div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">10</div><div class="q-topic">Services — Perishability</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which best exemplifies the perishability characteristic of services?</p>
+      <ul class="options">
+        <li>A) A haircut cannot be physically touched before purchased. [= Intangibility]</li>
+        <li>B) The quality of a haircut varies depending on which stylist performs it. [= Heterogeneity]</li>
+        <li class="correct">C) An unsold airline seat at departure generates zero revenue and cannot be stored for later use. ✓</li>
+        <li>D) A doctor's service requires the patient to be physically present during treatment. [= Inseparability]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Perishability = services cannot be stored, inventoried, or resold. An unsold airline seat or hotel room on a given night is lost revenue that cannot be recovered. This drives yield pricing, reservations, and surge pricing strategies.</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">11</div><div class="q-topic">Service Characteristics — NOT a Characteristic (IHIP)</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following is NOT a general characteristic of services?</p>
+      <ul class="options">
+        <li>A) Intangibility</li>
+        <li>B) Inseparability</li>
+        <li class="correct">C) Responsiveness ✓ [= SERVQUAL service quality dimension, NOT a core service characteristic]</li>
+        <li>D) Perishability</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Four core characteristics (IHIP): Intangibility, Heterogeneity (Variability), Inseparability, Perishability. Some frameworks add Lack of Ownership as a fifth. Responsiveness is a SERVQUAL quality dimension (RATER: Reliability, Assurance, Tangibles, Empathy, Responsiveness) — not a service characteristic. Students who confuse service quality dimensions with service characteristics will miss this. Confirmed directly by answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">12</div><div class="q-topic">Service-Quality Gaps Model</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">In the service-quality gaps model, which of the following is NOT a recognised gap?</p>
+      <ul class="options">
+        <li>A) Management perceptions of consumer expectations vs. service quality specifications. [= Gap 2]</li>
+        <li>B) Service quality specifications vs. service delivery. [= Gap 3]</li>
+        <li class="correct">C) Consumer perceived service vs. company perceptions of consumer expectations. ✓ [NOT a valid gap — mixes terms incorrectly]</li>
+        <li>D) Expected service vs. perceived service. [= Gap 5]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: High</span></span>Five SERVQUAL Gaps: Gap 1 (consumer expectation vs. management perception), Gap 2 (management perception vs. service specification), Gap 3 (service spec vs. actual delivery), Gap 4 (delivery vs. external communications), Gap 5 (expected vs. perceived service). Option C blends terms from different gaps to create a non-existent pairing.</div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">13</div><div class="q-topic">Psychological Pricing — Prestige Pricing</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">When consumers use price as an indicator of quality, firms respond by setting deliberately high prices to signal prestige. This is called:</p>
+      <ul class="options">
+        <li>A) Odd-even pricing</li>
+        <li>B) Reference pricing</li>
+        <li class="correct">C) Prestige pricing ✓</li>
+        <li>D) Promotional pricing</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: High</span></span>Prestige pricing deliberately sets high prices to reinforce a luxury or high-quality image. Reducing prices in this context can actually reduce demand by damaging the prestige signal. Reference pricing = comparing to a benchmark; odd-even = prices ending in 9; promotional = temporary reductions.</div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">14</div><div class="q-topic">Price Discrimination</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which statement about price discrimination is TRUE from the firm's perspective?</p>
+      <ul class="options">
+        <li>A) Price discrimination always leads to customer dissatisfaction and should be avoided.</li>
+        <li class="correct">B) A firm is always better off with price discrimination than without it. ✓</li>
+        <li>C) Price discrimination is only legal when applied to geographic markets.</li>
+        <li>D) Price discrimination reduces total revenue by creating market inefficiencies.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Price discrimination (charging different prices based on willingness to pay) is always at least as profitable as uniform pricing — it allows the firm to capture consumer surplus from multiple segments. Perfect price discrimination extracts ALL consumer surplus. Statement confirmed by answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">15</div><div class="q-topic">Penetration vs. Skimming Pricing</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following statements about penetration pricing is INCORRECT?</p>
+      <ul class="options">
+        <li>A) It involves setting a low initial price to rapidly capture market share.</li>
+        <li>B) It is effective when the market is highly price-sensitive.</li>
+        <li class="correct">C) Its objective is to build brand awareness and reputation quickly by setting a HIGH initial price. ✓ [This describes SKIMMING, not penetration]</li>
+        <li>D) It may discourage competitive entry by establishing a low-price position early.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>Option C describes price SKIMMING — setting a high initial price to recover costs and build premium image. Penetration pricing = low initial price to quickly build market share. A, B, and D are all TRUE of penetration pricing. This exact swap was confirmed by the answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">16</div><div class="q-topic">Channel Functions and Flows</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which of the following correctly describes a channel flow in a distribution channel?</p>
+      <ul class="options">
+        <li>A) Physical flow moves only from retailers to end consumers.</li>
+        <li>B) Payment flows from producers to retailers as compensation for holding inventory.</li>
+        <li>C) Information flows only from producers downstream to consumers.</li>
+        <li class="correct">D) None of the above. ✓</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: D <span class="ctag">Confidence: Medium</span></span>The answer key confirmed "None of the above." Channel flows include physical, payment, information, promotion, and negotiation flows — many are bidirectional. Physical flows downstream; payment flows upstream; information flows both directions. All of A–C contain factual errors.</div>
+    </div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">17</div><div class="q-topic">Channel Length — Direct vs. Indirect</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which is INCORRECTLY matched with its channel structure type?</p>
+      <ul class="options">
+        <li>A) Shorter direct channel — closer manufacturer-customer relationship</li>
+        <li class="correct">B) Long indirect channel — lower prices for end buyers ✓ [WRONG: more intermediaries each add margins = HIGHER end-buyer prices]</li>
+        <li>C) Long indirect channel — wider geographic market reach</li>
+        <li>D) Direct channel — manufacturer controls the customer experience</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Long indirect channels involve multiple intermediaries, each adding a markup → higher, not lower, prices for end buyers. Lower prices characterise direct/shorter channels with fewer intermediary margins. Confirmed by answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">18</div><div class="q-topic">Channel Width — Intensive / Selective / Exclusive</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which statement about distribution intensity is INCORRECT?</p>
+      <ul class="options">
+        <li>A) Intensive distribution places products in as many outlets as possible.</li>
+        <li>B) Selective distribution uses more than one but fewer than all possible outlets.</li>
+        <li>C) Exclusive distribution often involves exclusive territories and exclusive dealing agreements.</li>
+        <li class="correct">D) Selective distribution often involves exclusive territories and exclusive dealing agreements. ✓ [These features belong to EXCLUSIVE distribution, not selective]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: D <span class="ctag">Confidence: Very High</span></span>Exclusive territories and exclusive dealing = hallmarks of EXCLUSIVE distribution. Selective distribution uses a chosen set of intermediaries but does NOT grant geographic exclusivity. The exam placed the exclusive distribution description under selective distribution — a confirmed swap trap.</div>
+    </div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">19</div><div class="q-topic">Internet / Digital Channel Effects on Pricing</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which statement about the Internet as a marketing channel is INCORRECT?</p>
+      <ul class="options">
+        <li>A) The Internet enables firms to reach global markets at relatively low cost.</li>
+        <li class="correct">B) Easy access and price comparison shopping on the Internet lowers price sensitivity among consumers. ✓ [OPPOSITE is true — it RAISES sensitivity]</li>
+        <li>C) Digital channels allow firms to collect detailed consumer data for personalisation.</li>
+        <li>D) The Internet can create channel conflict with traditional brick-and-mortar intermediaries.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Easy online comparison shopping RAISES price sensitivity — consumers can instantly compare prices, increasing competitive pressure and making demand more elastic. The statement that it "lowers price sensitivity" is factually incorrect. Directly confirmed by answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">20</div><div class="q-topic">Channel Conflict — Horizontal vs. Vertical</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Apple sells iPhones through SK Telecom and KT in Korea. A dispute between SKT and KT over market territories is __ conflict; a dispute between Apple and SKT over pricing terms is __ conflict.</p>
+      <ul class="options">
+        <li>A) Vertical; horizontal</li>
+        <li class="correct">B) Horizontal; vertical ✓</li>
+        <li>C) Multichannel; horizontal</li>
+        <li>D) Vertical; multichannel</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Horizontal conflict = between channel members at the SAME level (SKT vs. KT — both carriers at retailer/distributor level). Vertical conflict = between DIFFERENT levels (Apple as manufacturer vs. SKT as distributor). The Apple-SKT-KT example was explicitly used in the answer key.</div>
+    </div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">21</div><div class="q-topic">Promotional Goals — Step 1</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">What is the first step in setting promotional goals within the marketing communications process?</p>
+      <ul class="options">
+        <li>A) Selecting the promotional mix tools.</li>
+        <li class="correct">B) Identifying the target audience. ✓</li>
+        <li>C) Determining the promotional budget.</li>
+        <li>D) Evaluating the effectiveness of past promotions.</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Communication/promotion planning MUST begin by identifying who you are trying to reach. Target audience identification drives all subsequent decisions — message, channel selection, budget, and tone all depend on who the audience is. Directly confirmed by answer key as Step 1.</div>
+    </div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">22</div><div class="q-topic">Promotional Mix — Personal vs. Nonpersonal Communication</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which characteristic is INCORRECTLY attributed to its communication type?</p>
+      <ul class="options">
+        <li>A) Personal selling — high cost per contact</li>
+        <li>B) Nonpersonal communication — reaches large audiences simultaneously</li>
+        <li>C) Personal selling — better for complex, high-involvement products</li>
+        <li class="correct">D) Nonpersonal communication — high importance of service and long-term relationship ✓ [This belongs to PERSONAL communication]</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: D <span class="ctag">Confidence: Very High</span></span>High importance of service and long-term relationship → calls for PERSONAL (not nonpersonal) communication. Personal selling enables relationship-building, customisation, and service quality that mass media cannot provide. Nonpersonal media = broad reach, standardised messages. The exam swapped this characteristic to nonpersonal communication.</div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">23</div><div class="q-topic">B2B Promotion</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">What is the most representative promotional tool used in B2B marketing?</p>
+      <ul class="options">
+        <li>A) Television advertising</li>
+        <li>B) Social media marketing</li>
+        <li class="correct">C) 1-to-1 personal selling ✓</li>
+        <li>D) Sales promotion coupons</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: C <span class="ctag">Confidence: Very High</span></span>B2B markets = fewer, larger buyers with complex purchasing processes, high monetary value per transaction, and significant relationship importance. Personal selling dominates because it allows customisation, negotiation, relationship development, and technical explanation that mass media cannot provide.</div>
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card">
+    <div class="q-card-header"><div class="q-num">24</div><div class="q-topic">Communication vs. Incentives — Primary Functions</div></div>
+    <div class="q-body">
+      <span class="vtag hi">High Probability Version</span>
+      <p class="q-text">Which CORRECTLY matches each promotional element with its primary function?</p>
+      <ul class="options">
+        <li class="trap-opt">A) Communication — demand stimulation; Incentives — brand equity building ← [REVERSED — the exam's confirmed trap]</li>
+        <li class="correct">B) Communication — brand equity building; Incentives — demand stimulation ✓</li>
+        <li>C) Communication — loyalty creation; Incentives — awareness building</li>
+        <li>D) Communication — trial purchase; Incentives — retention</li>
+      </ul>
+      <div class="abox"><span class="alabel">Answer: B <span class="ctag">Confidence: Very High</span></span>Communication tools (advertising, PR) → build brand equity, awareness, and long-term image. Incentive tools (coupons, discounts, promotions) → stimulate short-term demand. The exam presented A as a trap by swapping these two functions. This is one of the most important distinctions to memorise for the final.</div>
+    </div>
+  </div>
+
+</div><!-- end step23 -->
+
+<!-- ═══ STEP 4 ═══ -->
+<div class="section" id="step4">
+  <div class="section-title">STEP 4 — Pattern Analysis</div>
+  <div class="pc"><h4>🎯 Dominant Question Format: The "Definition Swap" Trap</h4><p>At least 40% of questions used the "swap trap" format where two correct concepts had their descriptions interchanged. Highest-frequency targets: CLV vs. Customer Equity, penetration vs. skimming, exclusive vs. selective distribution, personal vs. nonpersonal communication, and communication vs. incentives functions.</p></div>
+  <div class="pc"><h4>📚 Most Heavily Tested Areas by Question Count</h4><p>Products and Branding (Q3–Q9, 7 questions) dominated the exam, followed by Channel/Place decisions (Q16–Q20, 5 questions), Promotion/IMC (Q21–Q24, 4 questions), Pricing (Q13–Q15, 3 questions), and Services (Q10–Q12, 3 questions).</p></div>
+  <div class="pc"><h4>🔍 Instructor-Emphasised Concepts</h4><p>The Apple-SKT-KT example (Q20), sure shot vs. machine gun terminology (Q8), and specific step labelling in promotional goals (Q21) and promotional mix design (Q22) all suggest the instructor used distinctive lecture materials with specific frameworks and local/relatable examples layered onto the Kotler textbook.</p></div>
+  <div class="pc"><h4>⚠️ Top 6 Most Dangerous Traps</h4><p>(1) CLV vs. Customer Equity definitions — exact definitions switched. (2) Growth vs. Maturity for profit peak in PLC — fastest sales growth ≠ highest profit. (3) Responsiveness as a service characteristic vs. SERVQUAL quality dimension. (4) Exclusive vs. selective distribution descriptions — swap confirmed in answer key. (5) Penetration vs. skimming objectives — high-price description placed under penetration pricing. (6) Internet raising vs. lowering price sensitivity — stated as lowering when it actually raises it.</p></div>
+  <div class="pc"><h4>🔤 Most Frequently Confused Terminology</h4><p>Product mix width/depth/length, transaction/relationship marketing scope, perishability/inseparability examples, horizontal/vertical channel conflict direction, and communication/incentives primary functions.</p></div>
+</div>
+
+<!-- ═══ STEP 5 ═══ -->
+<div class="section" id="step5">
+  <div class="section-title">STEP 5 — Probability Ranking for Final Exam</div>
+  <table>
+    <thead><tr><th>Rank</th><th>Topic</th><th>Probability</th><th>Reasoning</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Product Life Cycle (PLC)</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Appears on virtually every marketing final; profit vs. sales curve distinction is a perennial trap</td></tr>
+      <tr><td>2</td><td>Penetration vs. Skimming Pricing</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Definitional confusion is extremely common; exam confirmed interest in this exact comparison</td></tr>
+      <tr><td>3</td><td>Service Characteristics (IHIP)</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Five characteristics + SERVQUAL dimensions both tested; "not a characteristic" format confirmed</td></tr>
+      <tr><td>4</td><td>CLV vs. Customer Equity</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Exact definitional trap confirmed by answer key; likely to recur in future exams</td></tr>
+      <tr><td>5</td><td>Channel Width (Intensive/Selective/Exclusive)</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Swap format confirmed in answer key; three-way distinction is rich ground for traps</td></tr>
+      <tr><td>6</td><td>Horizontal vs. Vertical Channel Conflict</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Specific real-world Apple-SKT-KT example suggests strong instructor emphasis</td></tr>
+      <tr><td>7</td><td>Product Levels (Core/Actual/Augmented)</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Foundational concept tested via example identification; warranty = augmented confirmed</td></tr>
+      <tr><td>8</td><td>Communication vs. Incentives</td><td>⭐⭐⭐⭐⭐ Very High</td><td>Swap trap confirmed in answer key; subtle distinction students often miss under pressure</td></tr>
+      <tr><td>9</td><td>Brand Equity / Value to Firm</td><td>⭐⭐⭐⭐ High</td><td>Multiple exam variations possible; brand extensions and price-quality trap confirmed</td></tr>
+      <tr><td>10</td><td>Transaction vs. Relationship Marketing</td><td>⭐⭐⭐⭐ High</td><td>Conceptual distinction with practical implications; opens entire CRM topic</td></tr>
+      <tr><td>11</td><td>Service-Quality Gaps Model</td><td>⭐⭐⭐⭐ High</td><td>Five-gap model complex enough to generate multiple trap questions</td></tr>
+      <tr><td>12</td><td>Product Mix (Width/Depth/Length)</td><td>⭐⭐⭐⭐ High</td><td>Terminology confusion well-documented; line pruning/filling confirmed on exam</td></tr>
+      <tr><td>13</td><td>Individual vs. Family / Ingredient Branding</td><td>⭐⭐⭐⭐ High</td><td>Intel Inside = classic example; instructor confirmed interest in this specific case</td></tr>
+      <tr><td>14</td><td>NPD — Sure Shot vs. Machine Gun</td><td>⭐⭐⭐⭐ High</td><td>Specific terminology suggests lecture emphasis; failure cost context confirmed</td></tr>
+      <tr><td>15</td><td>Promotional Goals — Steps</td><td>⭐⭐⭐⭐ High</td><td>Step 1 confirmed by answer key; other steps likely also testable in sequence</td></tr>
+      <tr><td>16</td><td>Psychological Pricing (Prestige)</td><td>⭐⭐⭐ Medium-High</td><td>Price-quality perception and prestige pricing both confirmed in answer key</td></tr>
+      <tr><td>17</td><td>Channel Length (Direct vs. Indirect)</td><td>⭐⭐⭐ Medium-High</td><td>Lower price misattribution trap confirmed; straightforward but tricky</td></tr>
+      <tr><td>18</td><td>Personal vs. Nonpersonal Communication</td><td>⭐⭐⭐ Medium-High</td><td>Swap trap confirmed; relationship importance misattributed to nonpersonal</td></tr>
+      <tr><td>19</td><td>Digital Channel / Internet Effects</td><td>⭐⭐⭐ Medium-High</td><td>Price sensitivity direction trap confirmed directly by answer key</td></tr>
+      <tr><td>20</td><td>Price Discrimination</td><td>⭐⭐⭐ Medium-High</td><td>"Always better off" statement confirmed as correct answer</td></tr>
+      <tr><td>21</td><td>B2B vs. B2C Promotion</td><td>⭐⭐⭐ Medium</td><td>1-to-1 selling confirmed; B2B market differences broadly testable</td></tr>
+      <tr><td>22</td><td>Perishability (Services)</td><td>⭐⭐⭐ Medium</td><td>Matching format confirmed; all four IHIP characteristics equally testable via examples</td></tr>
+      <tr><td>23</td><td>Line Filling vs. Line Stretching</td><td>⭐⭐⭐ Medium</td><td>Aircraft seat example confirmed; definitional clarity tested via application</td></tr>
+      <tr><td>24</td><td>Channel Functions and Flows</td><td>⭐⭐ Medium</td><td>None-of-above answer limits reconstruction; concept still testable</td></tr>
+      <tr><td>25</td><td>Segmentation / Targeting / Positioning</td><td>⭐⭐⭐ Medium</td><td>Not directly in answer key but core to the CRM→4P range; commonly tested</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ STEP 6 Part A ═══ -->
+<div class="section" id="step6a">
+  <div class="section-title">STEP 6 — 100 Practice Exam Questions</div>
+  <div class="part-header">Part A — 50 Highly Realistic Exam Questions (Q1–50)</div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">1</div><div class="pq-q">Which statement best distinguishes relationship marketing from transaction marketing?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Transaction marketing focuses on customer retention and loyalty programs.</li>
+      <li class="pqt">B) Relationship marketing involves isolated, one-time purchase interactions.</li>
+      <li class="pqc">C) Relationship marketing emphasises building long-term connections that increase CLV. ✓</li>
+      <li>D) Transaction marketing always generates higher long-term profitability.</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">2</div><div class="pq-q">The total combined CLVs of all a company's current and potential customers is called:</div></div>
+    <ul class="pq-opts">
+      <li>A) Customer Lifetime Value</li>
+      <li class="pqc">B) Customer Equity ✓</li>
+      <li>C) Brand Equity</li>
+      <li>D) Net Customer Value</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">3</div><div class="pq-q">Which is the correct definition of Customer Lifetime Value (CLV)?</div></div>
+    <ul class="pq-opts">
+      <li>A) The total profitability of a firm's entire customer base.</li>
+      <li>B) The average revenue per customer per transaction.</li>
+      <li class="pqc">C) The net present value of the expected stream of profits from a customer over time. ✓</li>
+      <li>D) The total market value of a brand's loyal customers.</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">4</div><div class="pq-q">Free after-sale technical support bundled with a software purchase is an example of which product level?</div></div>
+    <ul class="pq-opts">
+      <li>A) Core customer value</li>
+      <li>B) Actual product</li>
+      <li class="pqc">C) Augmented product ✓</li>
+      <li>D) Extended product</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">5</div><div class="pq-q">Which of the following is an example of the core customer value for a hotel room?</div></div>
+    <ul class="pq-opts">
+      <li>A) The brand name of the hotel chain</li>
+      <li>B) The physical design of the room</li>
+      <li class="pqc">C) Rest and accommodation ✓</li>
+      <li>D) Free breakfast included with the stay</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">6</div><div class="pq-q">High brand equity provides firms with all of the following benefits EXCEPT:</div></div>
+    <ul class="pq-opts">
+      <li>A) Ability to charge premium prices</li>
+      <li>B) Stronger channel bargaining power</li>
+      <li>C) Easier brand extensions into new categories</li>
+      <li class="pqc">D) Guaranteed increase in demand when prices are reduced ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">7</div><div class="pq-q">Intel branding its processor chips on Dell and HP laptops ("Intel Inside") is best described as:</div></div>
+    <ul class="pq-opts">
+      <li>A) Family branding</li>
+      <li>B) Multibranding</li>
+      <li class="pqc">C) Ingredient branding ✓</li>
+      <li>D) Brand licensing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">8</div><div class="pq-q">A company sells men's, women's, children's, and sports lines. If it eliminates the children's suits line, this is called:</div></div>
+    <ul class="pq-opts">
+      <li>A) Line stretching</li>
+      <li>B) Line filling</li>
+      <li class="pqc">C) Line pruning ✓</li>
+      <li>D) Line extension</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">9</div><div class="pq-q">Adding a "Business Select" tier between Economy and First Class seating is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Line stretching upward</li>
+      <li>B) Line pruning</li>
+      <li class="pqc">C) Line filling ✓</li>
+      <li>D) Brand extension</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">10</div><div class="pq-q">The "machine gun" strategy in NPD is most appropriate when:</div></div>
+    <ul class="pq-opts">
+      <li>A) Failure costs are prohibitively high</li>
+      <li>B) Regulatory approval processes are lengthy</li>
+      <li class="pqc">C) Speed to market is critical and failure costs are manageable ✓</li>
+      <li>D) The firm has limited R&amp;D resources</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">11</div><div class="pq-q">In the Product Life Cycle, when does profit typically reach its peak?</div></div>
+    <ul class="pq-opts">
+      <li>A) Introduction stage</li>
+      <li class="pqt">B) Growth stage ← [common trap]</li>
+      <li class="pqc">C) Maturity stage ✓</li>
+      <li>D) Decline stage</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">12</div><div class="pq-q">During which stage of the PLC are sales growing fastest but profit may still be below its eventual peak?</div></div>
+    <ul class="pq-opts">
+      <li>A) Introduction</li>
+      <li class="pqc">B) Growth ✓</li>
+      <li>C) Maturity</li>
+      <li>D) Decline</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">13</div><div class="pq-q">Which service characteristic explains why an unsold concert ticket on the night of the event represents permanently lost revenue?</div></div>
+    <ul class="pq-opts">
+      <li>A) Intangibility</li>
+      <li>B) Inseparability</li>
+      <li>C) Variability</li>
+      <li class="pqc">D) Perishability ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">14</div><div class="pq-q">The fact that a patient must be physically present during surgery is best explained by which service characteristic?</div></div>
+    <ul class="pq-opts">
+      <li>A) Intangibility</li>
+      <li class="pqc">B) Inseparability ✓</li>
+      <li>C) Heterogeneity</li>
+      <li>D) Perishability</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">15</div><div class="pq-q">Which of the following is NOT one of the five general characteristics of services?</div></div>
+    <ul class="pq-opts">
+      <li>A) Intangibility</li>
+      <li>B) Perishability</li>
+      <li class="pqc">C) Responsiveness ✓ [= SERVQUAL dimension]</li>
+      <li>D) Inseparability</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">16</div><div class="pq-q">Reliability, Assurance, Tangibles, Empathy, and Responsiveness are components of:</div></div>
+    <ul class="pq-opts">
+      <li>A) The four general service characteristics</li>
+      <li class="pqc">B) The SERVQUAL service quality dimensions ✓</li>
+      <li>C) The service-quality gaps model gaps</li>
+      <li>D) The promotional mix elements</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">17</div><div class="pq-q">In the service-quality gaps model, the gap between service quality specifications and actual service delivery is called:</div></div>
+    <ul class="pq-opts">
+      <li>A) Gap 1</li>
+      <li>B) Gap 2</li>
+      <li class="pqc">C) Gap 3 ✓</li>
+      <li>D) Gap 5</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">18</div><div class="pq-q">A hotel manager believes guests want economy pricing, but guests actually want luxury. This is which gap?</div></div>
+    <ul class="pq-opts">
+      <li class="pqc">A) Gap 1 — Management perception vs. consumer expectation ✓</li>
+      <li>B) Gap 2 — Management perception vs. service specification</li>
+      <li>C) Gap 3 — Service specification vs. service delivery</li>
+      <li>D) Gap 5 — Expected service vs. perceived service</li>
+    </ul>
+    <div class="pq-ans">Answer: A</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">19</div><div class="pq-q">Setting a high price for a luxury handbag to signal exclusivity and prestige is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Odd-even pricing</li>
+      <li class="pqc">B) Prestige pricing ✓</li>
+      <li>C) Penetration pricing</li>
+      <li>D) Promotional pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">20</div><div class="pq-q">Which statement about price discrimination is correct?</div></div>
+    <ul class="pq-opts">
+      <li>A) It always results in lower total revenue for the firm.</li>
+      <li class="pqc">B) A firm practising price discrimination is always at least as well off as one charging a uniform price. ✓</li>
+      <li>C) Price discrimination is only possible in perfectly competitive markets.</li>
+      <li>D) Price discrimination requires identical prices across all market segments.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">21</div><div class="pq-q">A tech company launches a new smartphone at a very high initial price to maximise revenue from early adopters, then gradually lowers the price. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Penetration pricing</li>
+      <li>B) Value-based pricing</li>
+      <li>C) Prestige pricing</li>
+      <li class="pqc">D) Price skimming ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">22</div><div class="pq-q">A company launches a new streaming service at ₩3,900/month (very low) to rapidly build a large subscriber base before competitors enter. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Skimming pricing</li>
+      <li class="pqc">B) Penetration pricing ✓</li>
+      <li>C) Prestige pricing</li>
+      <li>D) Cost-plus pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">23</div><div class="pq-q">The primary purpose of penetration pricing is to:</div></div>
+    <ul class="pq-opts">
+      <li>A) Maximise early revenue from price-insensitive customers</li>
+      <li class="pqc">B) Rapidly gain market share by attracting price-sensitive customers ✓</li>
+      <li>C) Signal superior quality through a high initial price</li>
+      <li>D) Recover R&amp;D costs before competition intensifies</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">24</div><div class="pq-q">Which of the following best defines a distribution channel?</div></div>
+    <ul class="pq-opts">
+      <li>A) Any digital platform used to advertise products</li>
+      <li class="pqc">B) A set of interdependent organisations that help make a product available for use or consumption ✓</li>
+      <li>C) The firm's internal logistics and warehousing operations</li>
+      <li>D) The process by which firms set retail prices</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">25</div><div class="pq-q">Which channel structure is most likely to result in the highest prices for end buyers?</div></div>
+    <ul class="pq-opts">
+      <li>A) Direct channel (producer → consumer)</li>
+      <li>B) One-level channel (producer → retailer → consumer)</li>
+      <li class="pqc">C) Long indirect channel (producer → agent → wholesaler → retailer → consumer) ✓</li>
+      <li>D) All channel types result in the same end prices</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">26</div><div class="pq-q">A company distributes its premium watches through only one authorised dealer per major city. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Intensive distribution</li>
+      <li>B) Selective distribution</li>
+      <li class="pqc">C) Exclusive distribution ✓</li>
+      <li>D) Direct distribution</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">27</div><div class="pq-q">Coca-Cola distributing its products in every possible retail outlet — convenience stores, supermarkets, vending machines, restaurants — is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Exclusive distribution</li>
+      <li>B) Selective distribution</li>
+      <li class="pqc">C) Intensive distribution ✓</li>
+      <li>D) Franchised distribution</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">28</div><div class="pq-q">Which of the following is a characteristic of EXCLUSIVE distribution?</div></div>
+    <ul class="pq-opts">
+      <li>A) Products are available in as many outlets as possible</li>
+      <li>B) Distributors may handle competing product lines</li>
+      <li class="pqc">C) Involves exclusive territories and exclusive dealing agreements ✓</li>
+      <li>D) Suitable for convenience goods with high purchase frequency</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">29</div><div class="pq-q">Easy online price comparison shopping tends to have what effect on consumers' price sensitivity?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) It decreases price sensitivity by increasing brand loyalty. ← [Trap]</li>
+      <li class="pqc">B) It increases price sensitivity by enabling direct price comparisons. ✓</li>
+      <li>C) It has no effect on price sensitivity.</li>
+      <li>D) It increases sensitivity only for luxury goods.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">30</div><div class="pq-q">A dispute between two retailers selling the same brand's products in the same geographic area is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Vertical channel conflict</li>
+      <li>B) Multichannel conflict</li>
+      <li class="pqc">C) Horizontal channel conflict ✓</li>
+      <li>D) Backward integration conflict</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">31</div><div class="pq-q">A conflict between a manufacturer and its distributor over pricing policies is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Horizontal channel conflict</li>
+      <li class="pqc">B) Vertical channel conflict ✓</li>
+      <li>C) Multichannel conflict</li>
+      <li>D) Lateral channel conflict</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">32</div><div class="pq-q">What is the FIRST step in developing an effective marketing communications strategy?</div></div>
+    <ul class="pq-opts">
+      <li>A) Selecting the message format</li>
+      <li>B) Determining the promotional budget</li>
+      <li class="pqc">C) Identifying the target audience ✓</li>
+      <li>D) Choosing the media mix</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">33</div><div class="pq-q">Which is TRUE about personal communication channels in the promotional mix?</div></div>
+    <ul class="pq-opts">
+      <li>A) They reach the largest number of consumers at the lowest cost per contact.</li>
+      <li>B) They are best suited for simple, low-involvement, standardised products.</li>
+      <li class="pqc">C) They are most effective when service quality and long-term relationships are important. ✓</li>
+      <li>D) They rely on broadcast media to deliver standardised messages.</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">34</div><div class="pq-q">Which promotional tool is most commonly used and most effective in B2B marketing?</div></div>
+    <ul class="pq-opts">
+      <li>A) Television advertising</li>
+      <li>B) Social media campaigns</li>
+      <li class="pqc">C) Personal selling (1-to-1) ✓</li>
+      <li>D) Trade magazine advertising</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">35</div><div class="pq-q">Which of the following correctly matches a promotional element with its primary function?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Incentives — brand equity building ← [Trap: reversed]</li>
+      <li class="pqt">B) Communication — demand stimulation ← [Trap: reversed]</li>
+      <li class="pqc">C) Communication — brand equity building; Incentives — demand stimulation ✓</li>
+      <li>D) Incentives — awareness creation; Communication — trial purchase</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">36</div><div class="pq-q">Brand extensions refer to:</div></div>
+    <ul class="pq-opts">
+      <li>A) Adding new items within an existing product line</li>
+      <li class="pqc">B) Using an established brand name to launch products in new categories ✓</li>
+      <li>C) Creating a new brand for each individual product</li>
+      <li>D) Acquiring competitor brands to expand market share</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">37</div><div class="pq-q">Product mix WIDTH refers to:</div></div>
+    <ul class="pq-opts">
+      <li>A) The number of items within each product line</li>
+      <li>B) The total number of individual products a company sells</li>
+      <li class="pqc">C) The number of different product lines a company offers ✓</li>
+      <li>D) The range of sizes and colours within a single product</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">38</div><div class="pq-q">Product mix DEPTH refers to:</div></div>
+    <ul class="pq-opts">
+      <li>A) The number of product lines offered</li>
+      <li>B) The total number of products in the mix</li>
+      <li class="pqc">C) The number of versions or items within each product line ✓</li>
+      <li>D) The geographic spread of product availability</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">39</div><div class="pq-q">Which is the correct order of steps in setting promotional goals?</div></div>
+    <ul class="pq-opts">
+      <li>A) Set budget → Identify target → Design message → Select media</li>
+      <li class="pqc">B) Identify target audience → Set communication objectives → Design message → Select channels → Set budget ✓</li>
+      <li>C) Design message → Identify target → Set budget → Evaluate results</li>
+      <li>D) Select media → Identify target → Set objectives → Design message</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">40</div><div class="pq-q">A firm using a "sure shot" NPD strategy would:</div></div>
+    <ul class="pq-opts">
+      <li>A) Launch as many product variants as possible simultaneously</li>
+      <li class="pqc">B) Conduct thorough market testing before committing to a full launch ✓</li>
+      <li>C) Skip concept testing to accelerate time-to-market</li>
+      <li>D) Use low-cost rapid prototyping with minimal consumer research</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">41</div><div class="pq-q">During the INTRODUCTION stage of the PLC, which combination is most typical?</div></div>
+    <ul class="pq-opts">
+      <li>A) High sales, high profit, many competitors</li>
+      <li class="pqc">B) Low sales, negative or low profit, few competitors ✓</li>
+      <li>C) Peak sales, peak profit, intense competition</li>
+      <li>D) Declining sales, declining profit, consolidating competitors</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">42</div><div class="pq-q">Which service characteristic makes it difficult to evaluate a haircut's quality BEFORE purchasing it?</div></div>
+    <ul class="pq-opts">
+      <li>A) Perishability</li>
+      <li>B) Inseparability</li>
+      <li class="pqc">C) Intangibility ✓</li>
+      <li>D) Heterogeneity</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">43</div><div class="pq-q">A hotel room's quality varying significantly depending on which staff member is on duty reflects:</div></div>
+    <ul class="pq-opts">
+      <li>A) Intangibility</li>
+      <li>B) Inseparability</li>
+      <li>C) Perishability</li>
+      <li class="pqc">D) Heterogeneity (Variability) ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">44</div><div class="pq-q">A luxury brand manager decides NOT to lower prices during a recession, fearing price reductions might damage the brand's prestige image. This decision is driven by:</div></div>
+    <ul class="pq-opts">
+      <li>A) Price discrimination logic</li>
+      <li class="pqc">B) Price-quality perception psychology ✓</li>
+      <li>C) Cost-plus pricing constraints</li>
+      <li>D) Legal pricing regulations</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">45</div><div class="pq-q">Which of the following is a function that distribution channel members perform?</div></div>
+    <ul class="pq-opts">
+      <li>A) Setting the manufacturer's suggested retail price</li>
+      <li>B) Designing the product's core features</li>
+      <li class="pqc">C) Bearing risks associated with carrying inventory ✓</li>
+      <li>D) Creating the brand's advertising campaigns</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">46</div><div class="pq-q">Ingredient branding is most similar to which broader branding strategy?</div></div>
+    <ul class="pq-opts">
+      <li>A) Individual branding</li>
+      <li class="pqc">B) Co-branding ✓</li>
+      <li>C) Private label branding</li>
+      <li>D) Line extension</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">47</div><div class="pq-q">Which BEST explains why profit peaks at the maturity stage rather than the growth stage?</div></div>
+    <ul class="pq-opts">
+      <li>A) Sales volume is highest during growth, so profit must also be highest then.</li>
+      <li class="pqc">B) During growth, heavy investment and competitive pressure keep profit below its potential maximum; at maturity, costs are optimised and volume is still high. ✓</li>
+      <li>C) Profit is always highest at the same time as sales growth rate.</li>
+      <li>D) At maturity, firms raise prices, which mechanically increases profit.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">48</div><div class="pq-q">Which correctly describes the ACTUAL product layer?</div></div>
+    <ul class="pq-opts">
+      <li>A) The fundamental benefit the consumer is really buying</li>
+      <li class="pqc">B) Brand name, features, quality level, design, and packaging ✓</li>
+      <li>C) After-sale services, warranty, and customer support</li>
+      <li>D) The psychological benefit associated with brand prestige</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">49</div><div class="pq-q">Which best explains the advantage of relationship marketing over transaction marketing for a financial services firm?</div></div>
+    <ul class="pq-opts">
+      <li>A) Transaction marketing allows faster closing of sales.</li>
+      <li class="pqc">B) Relationship marketing reduces customer acquisition costs and increases CLV through retention. ✓</li>
+      <li>C) Transaction marketing builds stronger emotional connections with customers.</li>
+      <li>D) Relationship marketing is cheaper per transaction.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">50</div><div class="pq-q">A firm decides to add products at the lower end of its product line to attract budget consumers. This strategy is called:</div></div>
+    <ul class="pq-opts">
+      <li>A) Line filling</li>
+      <li class="pqc">B) Trading down / line stretching downward ✓</li>
+      <li>C) Line pruning</li>
+      <li>D) Multibranding</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <!-- PART B -->
+  <div class="part-header" id="step6b">Part B — 25 Difficult Application Questions (Q51–75)</div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">51</div><div class="pq-q">Starbucks charges ₩5,000 for a latte in Seoul and ₩3,500 for the same latte in a small regional city. This is an example of:</div></div>
+    <ul class="pq-opts">
+      <li>A) Penetration pricing in regional markets</li>
+      <li class="pqc">B) Geographic price discrimination ✓</li>
+      <li>C) Prestige pricing</li>
+      <li>D) Odd-even pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">52</div><div class="pq-q">A pharmaceutical company spends 10 years testing a drug before launch. This reflects which NPD strategy, and why?</div></div>
+    <ul class="pq-opts">
+      <li>A) Machine gun strategy; because speed is essential in healthcare</li>
+      <li class="pqc">B) Sure shot strategy; because the cost of product failure (patient harm, legal liability, recall costs) is extremely high ✓</li>
+      <li>C) Sure shot strategy; because pharmaceutical products are always profitable</li>
+      <li>D) Machine gun strategy; because more products increase the chance of a successful compound</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">53</div><div class="pq-q">A luxury car brand launches a new affordable compact car under the same brand name. What is the MAIN risk of this strategy?</div></div>
+    <ul class="pq-opts">
+      <li>A) The compact car may cannibalise existing mid-range models.</li>
+      <li>B) The new product may not generate sufficient revenue.</li>
+      <li class="pqc">C) The affordable product may dilute the brand's prestige image (brand dilution). ✓</li>
+      <li>D) The firm will face increased channel conflict.</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">54</div><div class="pq-q">An airline uses surge pricing during peak holiday seasons and deep discounts on seats close to departure. Which service characteristic MOST directly motivates this pricing behaviour?</div></div>
+    <ul class="pq-opts">
+      <li>A) Intangibility</li>
+      <li>B) Inseparability</li>
+      <li>C) Heterogeneity</li>
+      <li class="pqc">D) Perishability ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">55</div><div class="pq-q">A consumer buying a luxury watch for ₩5,000,000 would be suspicious if the same watch was suddenly offered for ₩500,000. Which concept best explains this reaction?</div></div>
+    <ul class="pq-opts">
+      <li>A) Reference pricing</li>
+      <li>B) Odd-even pricing</li>
+      <li class="pqc">C) Price-quality perception / prestige pricing ✓</li>
+      <li>D) Bundle pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">56</div><div class="pq-q">A firm has a CLV of ₩1,200,000 per customer and 50,000 customers. What is the Customer Equity?</div></div>
+    <ul class="pq-opts">
+      <li>A) ₩1,200,000</li>
+      <li>B) ₩24,000,000</li>
+      <li class="pqc">C) ₩60,000,000,000 ✓  (₩1,200,000 × 50,000)</li>
+      <li>D) Cannot be calculated without discount rate information</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">57</div><div class="pq-q">A software company offers antivirus software for free but charges a premium for an extended warranty and customer support. Which product levels are the free version and the paid additions, respectively?</div></div>
+    <ul class="pq-opts">
+      <li>A) Core product; actual product</li>
+      <li class="pqc">B) Actual product; augmented product ✓</li>
+      <li>C) Core product; augmented product</li>
+      <li>D) Augmented product; actual product</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">58</div><div class="pq-q">Apple launches iPhone through SK Telecom exclusively in Korea. Six months later it also begins selling through KT. SKT's complaint to Apple would be classified as:</div></div>
+    <ul class="pq-opts">
+      <li>A) Horizontal conflict between Apple and SK Telecom</li>
+      <li>B) Vertical conflict between SK Telecom and KT</li>
+      <li class="pqc">C) Vertical conflict between Apple and SK Telecom ✓</li>
+      <li>D) Multichannel conflict between Apple's direct store and SK Telecom</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">59</div><div class="pq-q">A company with 3 product lines (10 products each) adds a new "smart home" line with 8 products. This changes the product mix:</div></div>
+    <ul class="pq-opts">
+      <li>A) Depth from 10 to 8</li>
+      <li>B) Width from 3 to 4 only</li>
+      <li>C) Length from 30 to 38 only</li>
+      <li class="pqc">D) Both B and C — width increases from 3 to 4; length increases from 30 to 38 ✓</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">60</div><div class="pq-q">Which scenario would make EXCLUSIVE distribution MOST appropriate?</div></div>
+    <ul class="pq-opts">
+      <li>A) Selling everyday snacks to maximise convenience for consumers</li>
+      <li class="pqc">B) Selling specialty medical equipment requiring trained demonstration and service ✓</li>
+      <li>C) Distributing carbonated beverages in as many outlets as possible</li>
+      <li>D) Selling moderately priced clothing through selected department stores</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">61</div><div class="pq-q">Gap 4 (service delivery vs. external communications) in the service quality model is best illustrated by:</div></div>
+    <ul class="pq-opts">
+      <li>A) Management believes guests want economy but guests want luxury.</li>
+      <li class="pqc">B) The hotel advertises "24-hour room service" but the kitchen closes at midnight. ✓</li>
+      <li>C) Staff are trained to provide premium service but lack the resources to do so.</li>
+      <li>D) Guests expected excellent service but received only adequate service.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">62</div><div class="pq-q">A firm increases spending significantly on advertising campaigns. The PRIMARY expected outcome would be:</div></div>
+    <ul class="pq-opts">
+      <li>A) Short-term demand spike</li>
+      <li class="pqc">B) Long-term brand equity enhancement ✓</li>
+      <li>C) Immediate increase in unit sales volume</li>
+      <li>D) Reduction in channel conflict</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">63</div><div class="pq-q">If a grocery chain switches from one-time discount coupons to personalised offers based on purchase history, which metric would most directly improve?</div></div>
+    <ul class="pq-opts">
+      <li>A) Market share</li>
+      <li class="pqc">B) Customer Lifetime Value ✓</li>
+      <li>C) Gross margin per transaction</li>
+      <li>D) Product line depth</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">64</div><div class="pq-q">A fashion retailer sells through its own flagship stores and also through an online marketplace. Franchise store owners complain that the online channel undercuts their prices. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Horizontal conflict</li>
+      <li>B) Vertical conflict</li>
+      <li class="pqc">C) Multichannel conflict ✓</li>
+      <li>D) Exclusive territory violation</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">65</div><div class="pq-q">The "Net present value of expected profit stream" calculation for CLV requires which key input beyond cash flows?</div></div>
+    <ul class="pq-opts">
+      <li>A) Customer satisfaction scores</li>
+      <li class="pqc">B) A discount rate reflecting the time value of money ✓</li>
+      <li>C) Brand equity index</li>
+      <li>D) Product mix width</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">66</div><div class="pq-q">A detergent brand launches versions in small, medium, large, and economy sizes. This is an example of increasing product mix:</div></div>
+    <ul class="pq-opts">
+      <li>A) Width</li>
+      <li>B) Length</li>
+      <li class="pqc">C) Depth ✓</li>
+      <li>D) Consistency</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">67</div><div class="pq-q">During which PLC stage would a firm most likely invest heavily in advertising to build primary demand (demand for the product category, not just its brand)?</div></div>
+    <ul class="pq-opts">
+      <li class="pqc">A) Introduction ✓</li>
+      <li>B) Growth</li>
+      <li>C) Maturity</li>
+      <li>D) Decline</li>
+    </ul>
+    <div class="pq-ans">Answer: A</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">68</div><div class="pq-q">A skincare company's advertisement emphasises the brand's 100-year heritage and craftsmanship to justify its high prices. Which psychological pricing strategy is at work?</div></div>
+    <ul class="pq-opts">
+      <li>A) Odd-even pricing</li>
+      <li>B) Bundle pricing</li>
+      <li class="pqc">C) Prestige pricing ✓</li>
+      <li>D) Reference pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">69</div><div class="pq-q">A cinema offers different prices for adults, students, seniors, and children for the same movie screening. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Bundle pricing</li>
+      <li>B) Penetration pricing</li>
+      <li class="pqc">C) Price discrimination ✓</li>
+      <li>D) Psychological pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">70</div><div class="pq-q">Which is the BEST argument for why B2B firms rely more heavily on personal selling than consumer goods firms?</div></div>
+    <ul class="pq-opts">
+      <li>A) B2B products are always more expensive and therefore need more promotion.</li>
+      <li class="pqc">B) B2B buyers are fewer in number, purchases are larger, and the buying process is more complex, requiring customised communication. ✓</li>
+      <li>C) B2B firms have larger promotional budgets than B2C firms.</li>
+      <li>D) Personal selling is cheaper than advertising for B2B products.</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">71</div><div class="pq-q">A company is deciding whether to add very similar products at adjacent price points between existing items. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Line stretching</li>
+      <li class="pqc">B) Line filling ✓</li>
+      <li>C) Brand extension</li>
+      <li>D) Line pruning</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">72</div><div class="pq-q">The SERVQUAL model's "Assurance" dimension refers to:</div></div>
+    <ul class="pq-opts">
+      <li>A) The physical appearance of facilities and equipment</li>
+      <li class="pqc">B) Employees' knowledge, courtesy, and ability to convey trust and confidence ✓</li>
+      <li>C) The firm's ability to perform the promised service reliably</li>
+      <li>D) The firm's willingness to help customers and provide prompt service</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">73</div><div class="pq-q">Prestige pricing is MOST effective when consumers:</div></div>
+    <ul class="pq-opts">
+      <li>A) Are highly informed about costs of production</li>
+      <li class="pqc">B) Use price as a primary signal of quality and status ✓</li>
+      <li>C) Frequently comparison shop across multiple brands</li>
+      <li>D) Are highly price-elastic</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">74</div><div class="pq-q">A manufacturer sells directly to consumers through its website, bypassing all retailers. This is a:</div></div>
+    <ul class="pq-opts">
+      <li>A) Two-level channel</li>
+      <li class="pqc">B) Zero-level (direct) channel ✓</li>
+      <li>C) One-level channel</li>
+      <li>D) Three-level channel</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n">75</div><div class="pq-q">If a firm practises perfect (first-degree) price discrimination, the consumer surplus is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Maximised for the consumer</li>
+      <li>B) Shared equally between firm and consumer</li>
+      <li class="pqc">C) Zero — the firm captures all consumer surplus as producer surplus ✓</li>
+      <li>D) Negative — consumers are worse off in all cases</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <!-- PART C -->
+  <div class="part-header" id="step6c">Part C — 25 Trap Questions (Subtle Distinctions) Q76–100</div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">76</div><div class="pq-q">🪤 TRAP — Customer Equity is BEST defined as:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) The net present value of expected profits from a single customer ← [This is CLV — the confirmed exam trap]</li>
+      <li class="pqc">B) The total combined CLVs of all current and potential customers ✓</li>
+      <li>C) A measure of brand loyalty among premium customers</li>
+      <li>D) The long-term revenue generated by relationship marketing</li>
+    </ul>
+    <div class="pq-ans">Answer: B — A is the definition of CLV, not Customer Equity</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">77</div><div class="pq-q">🪤 TRAP — Which statement about the PLC profit curve is TRUE?</div></div>
+    <ul class="pq-opts">
+      <li>A) Profit peaks at the same time as the sales growth rate is highest.</li>
+      <li class="pqt">B) Profit is highest during the growth stage because that is when sales increase fastest. ← [Trap]</li>
+      <li class="pqc">C) Profit peaks during the maturity stage, after competitive pressures have been absorbed and costs optimised. ✓</li>
+      <li>D) Profit is negative only during the introduction stage in rare circumstances.</li>
+    </ul>
+    <div class="pq-ans">Answer: C — B is the most common student error</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">78</div><div class="pq-q">🪤 TRAP — Responsiveness is:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) One of the four core service characteristics (IHIP) ← [Trap]</li>
+      <li class="pqc">B) A dimension of service QUALITY in the SERVQUAL model ✓</li>
+      <li>C) A pricing strategy used to respond to competitive pressure</li>
+      <li>D) The same as inseparability in the services literature</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">79</div><div class="pq-q">🪤 TRAP — Penetration pricing is designed to:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Build brand awareness and a premium reputation quickly by pricing HIGH ← [This describes skimming — the exam's confirmed trap]</li>
+      <li class="pqc">B) Rapidly capture market share by setting a low initial price ✓</li>
+      <li>C) Recover R&amp;D costs from early adopters</li>
+      <li>D) Signal product quality to price-insensitive luxury consumers</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">80</div><div class="pq-q">🪤 TRAP — Which is CORRECTLY matched?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Long indirect channel — lower prices for end buyers ← [Trap: actually leads to HIGHER prices]</li>
+      <li>B) Short direct channel — higher prices due to no intermediary discounts</li>
+      <li class="pqc">C) Long indirect channel — tends to produce higher end-buyer prices due to multiple intermediary margins ✓</li>
+      <li>D) Direct channel — always results in the lowest quality service</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">81</div><div class="pq-q">🪤 TRAP — Which of the following is a characteristic of SELECTIVE, not EXCLUSIVE, distribution?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Involves exclusive territories granted to distributors ← [Exclusive distribution]</li>
+      <li class="pqt">B) Requires dealers to sign exclusive dealing agreements ← [Exclusive distribution]</li>
+      <li class="pqc">C) Uses more than one but fewer than all suitable outlets in a given area ✓</li>
+      <li>D) Is most suitable for luxury goods requiring maximum brand control</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">82</div><div class="pq-q">🪤 TRAP — Easy online comparison shopping:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Reduces price sensitivity by building consumer brand loyalty ← [Trap — opposite is true]</li>
+      <li class="pqc">B) Increases price sensitivity because consumers can instantly compare prices ✓</li>
+      <li>C) Has no meaningful impact on price sensitivity in most markets</li>
+      <li>D) Reduces price sensitivity by increasing product differentiation perceptions</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">83</div><div class="pq-q">🪤 TRAP — Communication tools in the promotional mix primarily:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Stimulate short-term demand spikes ← [This describes INCENTIVES — the trap]</li>
+      <li class="pqc">B) Build long-term brand equity and awareness ✓</li>
+      <li>C) Provide immediate financial incentives for purchase</li>
+      <li>D) Replace personal selling in B2B markets</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">84</div><div class="pq-q">🪤 TRAP — Incentive tools in the promotional mix (coupons, discounts) primarily:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Build long-term brand equity ← [Trap: communication does this]</li>
+      <li>B) Create emotional brand associations</li>
+      <li class="pqc">C) Stimulate short-term demand ✓</li>
+      <li>D) Establish the firm's positioning in the long run</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">85</div><div class="pq-q">🪤 TRAP — The service characteristic of INSEPARABILITY means:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Services cannot be stored for future use ← [This is PERISHABILITY — the trap]</li>
+      <li class="pqc">B) Service production and consumption occur simultaneously, requiring provider presence ✓</li>
+      <li>C) Service quality varies depending on who provides it and when</li>
+      <li>D) Services cannot be evaluated before purchase</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">86</div><div class="pq-q">🪤 TRAP — A warranty offered with a laptop is part of the:</div></div>
+    <ul class="pq-opts">
+      <li>A) Core customer value</li>
+      <li class="pqt">B) Actual product, specifically its feature set ← [Trap: features = actual, but warranty = augmented]</li>
+      <li class="pqc">C) Augmented product ✓</li>
+      <li>D) Generic product</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">87</div><div class="pq-q">🪤 TRAP — SKT and KT competing over iPhone customers in Korea represents:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Vertical conflict between Apple and the carriers ← [Trap]</li>
+      <li class="pqc">B) Horizontal conflict between two carriers at the same channel level ✓</li>
+      <li>C) Multichannel conflict initiated by Apple's direct sales</li>
+      <li>D) Backward integration conflict</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">88</div><div class="pq-q">🪤 TRAP — Which of the following is INCORRECTLY paired?</div></div>
+    <ul class="pq-opts">
+      <li>A) Sure shot strategy — used when failure costs are high</li>
+      <li>B) Machine gun strategy — used when speed and experimentation matter</li>
+      <li class="pqc">C) Sure shot strategy — involves launching many products simultaneously ✓ [This describes machine gun]</li>
+      <li>D) Machine gun strategy — accepts higher failure rates for rapid market learning</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">89</div><div class="pq-q">🪤 TRAP — Line pruning affects which dimension of the product mix?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Depth ← [Trap]</li>
+      <li>B) Length</li>
+      <li class="pqc">C) Width ✓ [Removing product lines reduces WIDTH — the exam tested this exact point]</li>
+      <li>D) Consistency</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">90</div><div class="pq-q">🪤 TRAP — Which is the correct description of Gap 1 in the service-quality gaps model?</div></div>
+    <ul class="pq-opts">
+      <li>A) The gap between service delivery and external marketing communications</li>
+      <li class="pqc">B) The gap between consumer expectations and management's perceptions of those expectations ✓</li>
+      <li class="pqt">C) The gap between expected service and perceived service ← [This is Gap 5 — the trap]</li>
+      <li>D) The gap between service specifications and actual service delivery</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">91</div><div class="pq-q">🪤 TRAP — "Net present value of expected profit stream from a customer" is the definition of:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Customer Equity ← [This is the exact exam trap — answer is CLV]</li>
+      <li>B) Brand Equity</li>
+      <li class="pqc">C) Customer Lifetime Value ✓</li>
+      <li>D) Customer Satisfaction Index</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">92</div><div class="pq-q">🪤 TRAP — High importance of service and long-term relationship favours which communication type?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Nonpersonal mass media communication ← [The exam's confirmed swap trap]</li>
+      <li class="pqc">B) Personal communication (personal selling) ✓</li>
+      <li>C) Digital/internet advertising</li>
+      <li>D) Public relations campaigns</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">93</div><div class="pq-q">🪤 TRAP — When sales growth rate is declining but total sales are still high, the firm is most likely in the:</div></div>
+    <ul class="pq-opts">
+      <li>A) Growth stage</li>
+      <li>B) Introduction stage</li>
+      <li class="pqc">C) Maturity stage ✓ [Peak sales volume, slowing growth rate]</li>
+      <li>D) Decline stage</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">94</div><div class="pq-q">🪤 A company charges ₩19,900 instead of ₩20,000 for a product. This is:</div></div>
+    <ul class="pq-opts">
+      <li>A) Prestige pricing</li>
+      <li>B) Penetration pricing</li>
+      <li class="pqc">C) Odd-even pricing ✓</li>
+      <li>D) Reference pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">95</div><div class="pq-q">🪤 TRAP — "Intel Inside" is an example of family branding because Intel's brand appears on many different products. TRUE or FALSE?</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) TRUE — Intel's name on multiple manufacturers' products is family branding ← [Trap]</li>
+      <li class="pqc">B) FALSE — this is ingredient branding, where a component brand is promoted within another company's product ✓</li>
+      <li>C) TRUE — ingredient branding and family branding are the same concept</li>
+      <li>D) FALSE — this is an example of private label branding</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">96</div><div class="pq-q">🪤 A firm is "always better off" with price discrimination than without it. Is this statement TRUE?</div></div>
+    <ul class="pq-opts">
+      <li>A) FALSE — price discrimination reduces consumer welfare so firms avoid it</li>
+      <li>B) FALSE — price discrimination only benefits firms in monopoly markets</li>
+      <li class="pqc">C) TRUE — a firm practising price discrimination can extract at least as much profit as under uniform pricing ✓</li>
+      <li>D) TRUE — but only when combined with penetration pricing</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">97</div><div class="pq-q">🪤 Which MOST accurately describes the difference between transaction and relationship marketing?</div></div>
+    <ul class="pq-opts">
+      <li>A) Transaction marketing is illegal in most jurisdictions.</li>
+      <li>B) Relationship marketing focuses on a single, high-value transaction rather than ongoing interaction.</li>
+      <li class="pqc">C) Transaction marketing emphasises individual sales with little focus on customer retention; relationship marketing emphasises ongoing connections and long-term CLV. ✓</li>
+      <li>D) Relationship marketing is only practised by service firms.</li>
+    </ul>
+    <div class="pq-ans">Answer: C</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">98</div><div class="pq-q">🪤 A product line STRETCHING DOWNWARD involves:</div></div>
+    <ul class="pq-opts">
+      <li>A) Adding products at a higher price point to reach premium consumers</li>
+      <li class="pqc">B) Adding products at a lower price point to reach budget-conscious consumers ✓</li>
+      <li>C) Filling gaps within the existing price range</li>
+      <li>D) Removing unprofitable products from the line</li>
+    </ul>
+    <div class="pq-ans">Answer: B</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">99</div><div class="pq-q">🪤 TRAP — The FIRST step in setting promotional goals is:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) Determining the promotion budget ← [Not first]</li>
+      <li class="pqt">B) Selecting the message format ← [Not first]</li>
+      <li class="pqt">C) Evaluating past campaign effectiveness ← [Not first]</li>
+      <li class="pqc">D) Identifying the target audience ✓ [Confirmed by answer key as Step 1]</li>
+    </ul>
+    <div class="pq-ans">Answer: D</div>
+  </div>
+
+  <div class="pq">
+    <div class="pq-head"><div class="pq-n trap">100</div><div class="pq-q">🪤 TRAP — The most representative promotional tool for B2C consumer goods, in contrast to B2B, is:</div></div>
+    <ul class="pq-opts">
+      <li class="pqt">A) 1-to-1 personal selling ← [This is the B2B answer — the trap for students who confuse direction]</li>
+      <li class="pqc">B) Mass advertising (TV, digital, print) ✓</li>
+      <li>C) Trade shows and exhibitions</li>
+      <li>D) Direct mail to purchasing departments</li>
+    </ul>
+    <div class="pq-ans">Answer: B — B2B = personal selling; B2C = mass advertising</div>
+  </div>
+
+</div><!-- end step6 section -->
+
+<!-- ═══ SUMMARY ═══ -->
+<div class="sbox" id="summary">
+  <h3>📝 Examiner's Summary Notes</h3>
+  <p>The overall pattern of this exam is worth internalising before your final. The instructor demonstrates a very consistent preference for the <strong>definition-swap trap</strong> — taking a correct statement from Concept A and labelling it as Concept B. The highest-frequency targets are the CLV/Customer Equity pair, penetration/skimming pair, exclusive/selective distribution pair, personal/nonpersonal communication pair, and communication/incentives pair.</p>
+  <br>
+  <p>For every major concept in this course, you should be able to not just <em>define</em> it, but also articulate exactly how it differs from its closest neighbour — because that is precisely what the exam tests. Additionally, example-based questions (augmented product, ingredient branding, channel conflict types, perishability) require you to apply definitions in context, not just recognise them abstractly.</p>
+  <br>
+  <p>Finally, process-order questions (NPD steps, promotional goal steps) will likely appear with intentionally shuffled step orders, so know the sequences cold. The Apple-SKT-KT example, the aircraft seat line-filling example, and the sure shot/machine gun NPD terminology are all instructor-specific signals — memorise their exact applications, not just their abstract definitions.</p>
+</div>
+
+</div><!-- end container -->
+
+
+
+</body></html>
